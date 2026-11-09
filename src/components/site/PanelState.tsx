@@ -89,7 +89,7 @@ export function PanelToggle({ side, textId }: { side: Side; textId: string }) {
         component="svg"
         viewBox="0 0 24 24"
         aria-hidden="true"
-        sx={{ width: 20, height: 20, transform: `rotate(${rotation}deg)`, transition: "transform 150ms ease" }}
+        sx={{ width: "1.05rem", height: "1.05rem", transform: `rotate(${rotation}deg)`, transition: "transform 150ms ease" }}
       >
         <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
       </Box>
