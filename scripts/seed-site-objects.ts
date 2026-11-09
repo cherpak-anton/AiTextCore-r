@@ -10,14 +10,8 @@ import type { ToolMeta } from "../src/tools/types";
 // Требования каждого объекта — в его rules (login_required, guest_only, признаки состояния).
 const PAGES = [
   { path: "/", name: "Титульная", objects: [] as string[] },
-  {
-    path: "/library",
-    name: "Библиотека",
-    objects: [
-      "brand", "project", "search", "library", "menu", "discussion", "reader", "ai", "settings",
-      "language", "notifications", "user", "help", "login",
-    ],
-  },
+  // Список объектов для /library пока пустой: его задаёт владелец проекта.
+  { path: "/library", name: "Библиотека", objects: [] as string[] },
   { path: "/template/book", name: "Шаблон книги", objects: [] as string[] },
 ];
 
