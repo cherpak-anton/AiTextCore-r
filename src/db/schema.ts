@@ -93,6 +93,8 @@ export const siteObjects = pgTable("site_objects", {
   icon: text("icon").notNull(),
   defaults: jsonb("defaults").$type<Record<string, unknown>>().notNull(),
   rules: jsonb("rules").$type<Record<string, unknown>>().notNull(),
+  // Полное описание тула из его tool.json (версия, название, требования, описание, условия, размещение).
+  manifest: jsonb("manifest").$type<Record<string, unknown>>().notNull().default({}),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
