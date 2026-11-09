@@ -223,9 +223,10 @@ function ShellBody({
   };
   const left = panelViews("left");
   const right = panelViews("right");
-  const hasLeft = left.list.length > 0;
-  const hasRight = right.list.length > 0;
-  const hasPanels = hasLeft || hasRight;
+  // Структура шаблона: две боковые панели и три зоны шапки есть всегда; содержимое панелей — только видимые объекты.
+  const hasLeft = true;
+  const hasRight = true;
+  const hasPanels = true;
 
   // Выбор клиента сохраняем в базу, если он вошёл. Первое состояние (уже из базы) не отправляем.
   const lastSent = useRef<string | null>(null);
