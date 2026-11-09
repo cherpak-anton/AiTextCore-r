@@ -13,7 +13,7 @@ import { SearchField } from "@/components/site/SearchField";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { TextBinder } from "@/components/site/TextBinder";
 import { ToolButton } from "@/components/site/Tool";
-import { PILL } from "@/components/site/toolStyles";
+import { LoginTool } from "@/tools/login/LoginTool";
 import {
   type ClientState,
   type SavedSettings,
@@ -95,11 +95,7 @@ function renderObject(object: ShellObject, ctx: Ctx): ReactNode {
     case "user":
       return <UserMenu email={state.email} />;
     case "login":
-      return (
-        <Button component="a" href={action?.href ?? "/api/auth/google"} color="inherit" sx={PILL}>
-          <span data-text={object.textId} />
-        </Button>
-      );
+      return <LoginTool textId={object.textId} href={action?.href ?? "/api/auth/google"} />;
     case "menu": {
       const items = (action?.items ?? [])
         .map((id) => ctx.byId.get(id))
