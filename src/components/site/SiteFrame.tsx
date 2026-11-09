@@ -46,6 +46,7 @@ export async function SiteFrame({
 
   return (
     <Shell
+      withPanels={withCore}
       path={path}
       locale={locale}
       readyLocales={readyLocales}

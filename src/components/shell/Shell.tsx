@@ -37,6 +37,8 @@ type ShellProps = {
   objects: ShellObject[];
   saved: SavedSettings | null;
   state: ClientState;
+  // Есть ли боковые панели. Оболочка книги — да; титульная — нет (она самодостаточна).
+  withPanels?: boolean;
   // Элементы, которые задаёт сама страница (например, лендинг): выводятся как есть.
   headerStart?: ReactNode;
   headerStartPinned?: ReactNode;
@@ -169,6 +171,7 @@ function ObjectSettings({ path, candidates, state }: { path: string; candidates:
 }
 
 function ShellBody({
+  withPanels = true,
   path,
   locale,
   readyLocales,
@@ -226,10 +229,10 @@ function ShellBody({
   };
   const left = panelViews("left");
   const right = panelViews("right");
-  // Структура шаблона: две боковые панели и три зоны шапки есть всегда; содержимое панелей — только видимые объекты.
-  const hasLeft = true;
-  const hasRight = true;
-  const hasPanels = true;
+  // Структура книжной оболочки: две боковые панели и три зоны шапки есть всегда; содержимое панелей — видимые объекты.
+  const hasLeft = withPanels;
+  const hasRight = withPanels;
+  const hasPanels = withPanels;
 
   // Выбор клиента сохраняем в базу, если он вошёл. Первое состояние (уже из базы) не отправляем.
   const lastSent = useRef<string | null>(null);
