@@ -1,3 +1,5 @@
+// ВНИМАНИЕ: это структура шаблона окна (жёсткая модель, коммит ffe829b).
+// Не менять без четкого указания владельца проекта.
 import type { ReactNode } from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -14,8 +16,6 @@ type SiteHeaderProps = {
   center?: ReactNode;
   end?: ReactNode;
   endPinned?: ReactNode;
-  // Закреплено у правого края окна: стоит после прокрутки, всегда в крайнем правом месте.
-  endEdge?: ReactNode;
   // Ширина шапки: число (ограничить по центру) или "none" (на всю ширину, когда есть панели).
   contentMaxWidth: number | "none";
   // Есть ли боковые панели: тогда крайние зоны стоят над ними. Символы свёртки — часть окна.
@@ -36,7 +36,6 @@ export function SiteHeader({
   center,
   end,
   endPinned,
-  endEdge,
   contentMaxWidth,
   hasLeft = false,
   hasRight = false,
@@ -96,13 +95,11 @@ export function SiteHeader({
             <PanelToggle side="right" textId="tool.hideRight" />
             <Box sx={{ flexShrink: 0, display: "flex", alignItems: "center" }}>{endPinned}</Box>
             <Carousel gap={0.6}>{end}</Carousel>
-            <Box sx={{ flexShrink: 0, display: "flex", alignItems: "center", pl: 0.6 }}>{endEdge}</Box>
           </WindowZone>
         ) : (
           <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexShrink: 0, pl: 2 }}>
             {end}
             {endPinned}
-            {endEdge}
           </Stack>
         )}
       </Toolbar>

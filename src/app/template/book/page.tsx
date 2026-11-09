@@ -1,11 +1,11 @@
-import { SiteFrame } from "@/components/site/SiteFrame";
+import { BookTemplate } from "@/components/book/BookTemplate";
 import { getUiLocale } from "@/lib/locale";
 import { getReadyLocales } from "@/lib/texts";
 
-// Адрес оболочки для примера: страница без своих объектов в базе, показывает только то, что включено.
-export default async function TemplateBookPage() {
+// Шаблон окна книги: постоянные инструменты окна и пустые зоны для инструментов страницы.
+export default async function BookTemplatePage() {
   const locale = await getUiLocale();
   const readyLocales = await getReadyLocales();
 
-  return <SiteFrame path="/template/book" locale={locale} readyLocales={readyLocales} />;
+  return <BookTemplate locale={locale} readyLocales={readyLocales} />;
 }
