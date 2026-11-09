@@ -1,6 +1,6 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { clientSettings, sitePages, siteObjects } from "@/db/schema";
+import { clientSettings, sitePages, siteObjects, toolTexts } from "@/db/schema";
 import {
   type ClientState,
   type ObjectDefaults,
@@ -19,6 +19,7 @@ export async function loadShell(
   path: string,
   userId: string | null,
   state: ClientState,
+  locale: string,
 ): Promise<{ page: ShellPage | null; objects: ShellObject[]; saved: SavedSettings | null }> {
   const [pageRow] = await db.select().from(sitePages).where(eq(sitePages.path, path));
   const page: ShellPage | null = pageRow ? { path: pageRow.path, name: pageRow.name, objects: pageRow.objects } : null;
@@ -66,6 +67,17 @@ export async function loadShell(
     saved = (row?.settings as SavedSettings | undefined) ?? null;
   }
 
+  // Тексты тулов для языка страницы: строка tool_texts на пару «тул + язык».
+  for (const object of objects) {
+    const toolId = object.manifest?.texts;
+    if (typeof toolId !== "string") continue;
+    const [row] = await db
+      .select()
+      .from(toolTexts)
+      .where(and(eq(toolTexts.toolId, toolId), eq(toolTexts.locale, locale)));
+    object.texts = Object.fromEntries((row?.items ?? []).map((item) => [item.id, item.text]));
+  }
+
   return { page, objects, saved };
 }
 
@@ -79,5 +91,6 @@ function toShellObject(row: typeof siteObjects.$inferSelect): ShellObject {
     icon: row.icon,
     defaults: row.defaults as ObjectDefaults,
     rules: row.rules as ObjectRules,
+    manifest: row.manifest as Record<string, unknown>,
   };
 }

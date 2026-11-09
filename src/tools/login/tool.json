@@ -6,13 +6,36 @@
   "layer": "core",
   "kind": "behavioral",
   "icon": "Войти",
-  "requirements": { "guest_only": true, "not_landing": true },
+  "requirements": {
+    "guest_only": true,
+    "not_landing": true
+  },
   "placement": {
     "zone": "end",
     "edge": "right",
-    "allowedEdges": ["left", "right"],
+    "allowedEdges": [
+      "left",
+      "right"
+    ],
     "defaultVisible": true
   },
-  "action": { "type": "link", "href": "/api/auth/google" },
-  "pages": "all"
+  "action": {
+    "type": "link",
+    "href": "/api/auth/google"
+  },
+  "pages": "all",
+  "variants": [
+    {
+      "id": "google",
+      "textId": "tool.login.google",
+      "enabled": true,
+      "href": "/api/auth/google"
+    },
+    {
+      "id": "email",
+      "textId": "tool.login.email",
+      "enabled": false
+    }
+  ],
+  "soonTextId": "tool.login.soon"
 }

@@ -13,7 +13,7 @@ import { SearchField } from "@/components/site/SearchField";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { TextBinder } from "@/components/site/TextBinder";
 import { ToolButton } from "@/components/site/Tool";
-import { LoginTool } from "@/tools/login/LoginTool";
+import { LoginTool, type LoginVariant } from "@/tools/login/LoginTool";
 import {
   type ClientState,
   type SavedSettings,
@@ -95,7 +95,14 @@ function renderObject(object: ShellObject, ctx: Ctx): ReactNode {
     case "user":
       return <UserMenu email={state.email} />;
     case "login":
-      return <LoginTool textId={object.textId} href={action?.href ?? "/api/auth/google"} />;
+      return (
+        <LoginTool
+          textId={object.textId}
+          variants={((object.manifest?.variants as LoginVariant[] | undefined) ?? [])}
+          soonTextId={object.manifest?.soonTextId as string | undefined}
+          texts={object.texts ?? {}}
+        />
+      );
     case "menu": {
       const items = (action?.items ?? [])
         .map((id) => ctx.byId.get(id))

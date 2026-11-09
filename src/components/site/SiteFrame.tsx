@@ -41,7 +41,7 @@ export async function SiteFrame({
     ownAiConnected: false,
   };
   const shell = withCore
-    ? await loadShell(path, user?.id ?? null, state)
+    ? await loadShell(path, user?.id ?? null, state, locale)
     : { page: null, objects: [], saved: null };
 
   return (

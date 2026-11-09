@@ -57,6 +57,9 @@ export type ShellObject = {
   icon: string;
   defaults: ObjectDefaults;
   rules: ObjectRules;
+  // Описание тула из tool.json и тексты тула для языка страницы (из tool_texts).
+  manifest?: Record<string, unknown>;
+  texts?: Record<string, string>;
 };
 
 // Страница, как её получает оболочка.
