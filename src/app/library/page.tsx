@@ -1,4 +1,4 @@
-import { SiteFrame } from "@/components/site/SiteFrame";
+import { WindowFrame } from "@/components/window/WindowFrame";
 import { getUiLocale } from "@/lib/locale";
 import { getReadyLocales } from "@/lib/texts";
 
@@ -7,5 +7,5 @@ export default async function LibraryPage() {
   const locale = await getUiLocale();
   const readyLocales = await getReadyLocales();
 
-  return <SiteFrame path="/library" locale={locale} readyLocales={readyLocales} />;
+  return <WindowFrame path="/library" locale={locale} readyLocales={readyLocales} />;
 }

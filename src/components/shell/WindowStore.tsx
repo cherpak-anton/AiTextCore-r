@@ -1,3 +1,5 @@
+// ВНИМАНИЕ: это структура шаблона окна (жёсткая модель, коммит ffe829b).
+// Не менять без четкого указания владельца проекта.
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -27,17 +29,9 @@ type Store = {
 const StoreContext = createContext<Store | null>(null);
 
 // Одно состояние на окно. pageDefaults — значения, которые страница задаёт сама (например, вид панели);
-// serverVars — сохранённые в базе настройки клиента; состояние из браузера перекрывает и их, и значения по умолчанию.
-export function WindowStoreProvider({
-  children,
-  pageDefaults,
-  serverVars,
-}: {
-  children: ReactNode;
-  pageDefaults?: WindowVars;
-  serverVars?: WindowVars;
-}) {
-  const [vars, setVars] = useState<WindowVars>(() => ({ ...DEFAULT_VARS, ...pageDefaults, ...serverVars }));
+// сохранённое в браузере их перекрывает.
+export function WindowStoreProvider({ children, pageDefaults }: { children: ReactNode; pageDefaults?: WindowVars }) {
+  const [vars, setVars] = useState<WindowVars>(() => ({ ...DEFAULT_VARS, ...pageDefaults }));
   const [loaded, setLoaded] = useState(false);
 
   // После загрузки страницы поднимаем сохранённое состояние из браузера.
@@ -68,15 +62,6 @@ export function WindowStoreProvider({
 
   const store = useMemo(() => ({ vars, setVar }), [vars, setVar]);
   return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
-}
-
-// Всё состояние окна и функция смены переменной — для оболочки (сохранение настроек клиента).
-export function useWindowStore(): Store {
-  const store = useContext(StoreContext);
-  if (!store) {
-    throw new Error("useWindowStore must be used inside WindowStoreProvider.");
-  }
-  return store;
 }
 
 // Переменная окна: значение и функция для его смены. fallback — если в окне значения ещё нет.

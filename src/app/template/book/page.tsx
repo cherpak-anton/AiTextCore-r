@@ -1,4 +1,4 @@
-import { SiteFrame } from "@/components/site/SiteFrame";
+import { WindowFrame } from "@/components/window/WindowFrame";
 import { getUiLocale } from "@/lib/locale";
 import { getReadyLocales } from "@/lib/texts";
 
@@ -7,5 +7,5 @@ export default async function TemplateBookPage() {
   const locale = await getUiLocale();
   const readyLocales = await getReadyLocales();
 
-  return <SiteFrame path="/template/book" locale={locale} readyLocales={readyLocales} />;
+  return <WindowFrame path="/template/book" locale={locale} readyLocales={readyLocales} />;
 }
