@@ -1,3 +1,5 @@
+// ВНИМАНИЕ: это структура шаблона окна (жёсткая модель, коммит ffe829b).
+// Не менять без четкого указания владельца проекта.
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";

@@ -12,7 +12,9 @@ const tool: ToolMeta = {
     type: "view",
     side: "right",
     view: "discussion"
-  }
+  },
+  // Обсуждение видно только вошедшему (как на старом сайте: гость его не видит).
+  visibleWhen: "signed-in"
 };
 
 export default tool;

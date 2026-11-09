@@ -10,9 +10,12 @@ const tool: ToolMeta = {
   pages: "all",
   action: {
     type: "link",
-    href: "/login"
+    href: "/api/auth/google"
   },
-  visibleWhen: "guest-not-landing"
+  visibleWhen: "guest-not-landing",
+  // Вход всегда включён для гостя (поведенческий), место — только у края правой панели.
+  edge: "right",
+  allowedEdges: ["left", "right"]
 };
 
 export default tool;

@@ -5,7 +5,8 @@ const tool: ToolMeta = {
   textId: "site.help",
   icon: "❓",
   kind: "permanent",
-  zone: "end",
+  // В центре шапки, рядом с поиском и языком.
+  zone: "center",
   defaultVisible: true,
   pages: "all",
   action: {

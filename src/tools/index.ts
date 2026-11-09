@@ -3,6 +3,7 @@ import brand from "./brand";
 import project from "./project";
 import search from "./search";
 import library from "./library";
+import menu from "./menu";
 import cabinet from "./cabinet";
 import discussion from "./discussion";
 import reader from "./reader";
@@ -13,7 +14,6 @@ import notifications from "./notifications";
 import user from "./user";
 import help from "./help";
 import login from "./login";
-import register from "./register";
 import hide_left from "./hide-left";
 import hide_right from "./hide-right";
 import translate from "./translate";
@@ -69,6 +69,7 @@ export const TOOLS: ToolMeta[] = [
   project,
   search,
   library,
+  menu,
   cabinet,
   discussion,
   reader,
@@ -79,7 +80,6 @@ export const TOOLS: ToolMeta[] = [
   user,
   help,
   login,
-  register,
   hide_left,
   hide_right,
   translate,
