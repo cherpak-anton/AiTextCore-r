@@ -53,7 +53,7 @@ export function SiteHeader({
           maxWidth: contentMaxWidth,
           // Высота шапки как в старом проекте: строка 40px плюс отступы 0.1rem, итого 44px с линией. Задаём для всех размеров экрана,
           // иначе тема MUI на широком экране ставит 64px.
-          minHeight: { xs: "2.1rem", sm: "2.1rem" },
+          minHeight: { xs: "2.7rem", sm: "2.7rem" },
           py: "0.1rem",
           mx: "auto",
           px: aligned ? 0 : { xs: 2, md: 2.5 },
