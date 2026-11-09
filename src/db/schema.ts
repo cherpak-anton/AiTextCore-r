@@ -65,3 +65,49 @@ export const grants = pgTable("grants", {
   tosVersion: varchar("tos_version", { length: 16 }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+// Страницы сайта: одна строка на адрес. Страница задаёт своё название, настройки по умолчанию
+// и список объектов, которые на ней должны быть (id объектов в порядке показа).
+export const sitePages = pgTable("site_pages", {
+  path: text("path").primaryKey(),
+  name: text("name").notNull(),
+  defaults: jsonb("defaults").$type<Record<string, unknown>>().notNull().default({}),
+  objects: jsonb("objects").$type<string[]>().notNull().default([]),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// Объекты сайта: инструменты и элементы. Одна строка на объект.
+// mode — вид по REQUIREMENTS 5.10: template (на странице по её списку), behavioral (система по правилам),
+// user (клиент включает и выключает). kind — тип из реестра (permanent, page, menu, window, behavioral).
+// defaults — где и как показывать по умолчанию. rules — условия активации: кто видит (auth),
+// на каких страницах (pages) и какие проверки должны выполниться (conditions).
+export const siteObjects = pgTable("site_objects", {
+  id: text("id").primaryKey(),
+  mode: varchar("mode", { length: 16 }).notNull(),
+  kind: varchar("kind", { length: 16 }).notNull(),
+  source: varchar("source", { length: 16 }).notNull().default("registry"),
+  // Слой: core — внутренний обязательный объект (без него сайт не работает, его не выключают);
+  // extension — расширение: его включает и выключает клиент, оно видит состояние сайта.
+  layer: varchar("layer", { length: 16 }).notNull().default("extension"),
+  textId: text("text_id").notNull(),
+  icon: text("icon").notNull(),
+  defaults: jsonb("defaults").$type<Record<string, unknown>>().notNull(),
+  rules: jsonb("rules").$type<Record<string, unknown>>().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// Настройки клиента на странице: одна строка на пару «пользователь + адрес страницы».
+// settings — что клиент включил или выключил: { objects: { [id]: { visible } } }.
+// Используются, когда в браузере для объекта ничего не сохранено.
+export const clientSettings = pgTable(
+  "client_settings",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    path: text("path").notNull(),
+    settings: jsonb("settings").$type<Record<string, unknown>>().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.path] })],
+);

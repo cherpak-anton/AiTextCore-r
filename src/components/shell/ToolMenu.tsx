@@ -7,7 +7,14 @@ import Paper from "@mui/material/Paper";
 import Popper from "@mui/material/Popper";
 import Typography from "@mui/material/Typography";
 import { ICON, PILL } from "@/components/site/toolStyles";
-import type { ToolMeta } from "@/tools/types";
+// Минимум, что нужно меню: подпись, значок, как показывать и куда ведёт пункт.
+export type MenuEntry = {
+  id: string;
+  textId: string;
+  icon: string;
+  displayAs?: "icon" | "text";
+  action: { type: string; href?: string };
+};
 
 // Меню страницы: кнопка (значок ⋮ или слово «Меню») и список пунктов — инструментов из реестра.
 // Пункт со ссылкой ведёт по адресу; без адреса неактивен, пока его страница не построена.
@@ -29,7 +36,7 @@ const ROW = {
   "&:hover": { bgcolor: "action.hover" },
 } as const;
 
-export function ToolMenu({ tool, items }: { tool: ToolMeta; items: ToolMeta[] }) {
+export function ToolMenu({ tool, items }: { tool: MenuEntry; items: MenuEntry[] }) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const open = Boolean(anchor);
   const menuRef = useRef<HTMLDivElement>(null);

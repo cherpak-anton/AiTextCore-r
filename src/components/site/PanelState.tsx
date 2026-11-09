@@ -1,5 +1,3 @@
-// ВНИМАНИЕ: это структура шаблона окна (жёсткая модель, коммит ffe829b).
-// Не менять без четкого указания владельца проекта.
 "use client";
 
 import { useState, type MouseEvent, type ReactNode } from "react";
