@@ -1,66 +1,79 @@
-// Загружает описания инструментов из src/tools/<id>/tool.json в таблицу site_objects.
-// Каждый тул — внутренний обязательный плагин с JSON-описанием. Повторный запуск обновляет строки.
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+// Загружает инструменты из src/tools/<id>/ в базу:
+//  - tool.json (описание без текста) -> site_objects (поле manifest и настройки);
+//  - texts.<язык>.json (тексты по языкам: id и текст) -> tool_texts.
+// Повторный запуск обновляет строки. Каждый тул — внутренний обязательный плагин с JSON-описанием.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { db } from "../src/db";
-import { siteObjects } from "../src/db/schema";
+import { siteObjects, toolTexts } from "../src/db/schema";
 
 type Manifest = {
   id: string;
   version: string;
-  name: { textId: string };
-  description: string;
+  texts: string;
+  label: string;
   layer: "core" | "extension";
   kind: string;
   icon: string;
   requirements: Record<string, boolean | string | number>;
-  conditions: string;
   placement: { zone: string; edge?: "left" | "right" | null; allowedEdges?: string[]; defaultVisible: boolean };
   action: { type: string; href?: string; side?: string; view?: string; items?: string[] };
   pages: "all" | string[];
 };
 
+type LocaleFile = { tool: string; language: string; items: { id: string; text: string }[] };
+
 const root = join(process.cwd(), "src", "tools");
-const folders = readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory());
-let count = 0;
+let tools = 0;
+let texts = 0;
 
 async function main() {
-  for (const folder of folders) {
-    const file = join(root, folder.name, "tool.json");
+  for (const folder of readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
+    const dir = join(root, folder.name);
+    const file = join(dir, "tool.json");
     if (!existsSync(file)) continue;
     const m = JSON.parse(readFileSync(file, "utf-8")) as Manifest;
     if (m.id !== folder.name) throw new Error(`${file}: id "${m.id}" не совпадает с папкой`);
+
+    const defaults = {
+      zone: m.placement.zone,
+      edge: m.placement.edge ?? null,
+      defaultVisible: m.placement.defaultVisible,
+      allowedEdges: m.placement.allowedEdges ?? [],
+      action: m.action,
+    };
+    const row = {
+      mode: m.kind === "behavioral" ? "behavioral" : "user",
+      kind: m.kind,
+      layer: m.layer,
+      source: "tool",
+      textId: m.label,
+      icon: m.icon,
+      defaults,
+      rules: m.requirements,
+      manifest: m as unknown as Record<string, unknown>,
+    };
     await db
       .insert(siteObjects)
-      .values({
-        id: m.id,
-        mode: m.kind === "behavioral" ? "behavioral" : "user",
-        kind: m.kind,
-        layer: m.layer,
-        source: "tool",
-        textId: m.name.textId,
-        icon: m.icon,
-        defaults: { zone: m.placement.zone, edge: m.placement.edge ?? null, defaultVisible: m.placement.defaultVisible, allowedEdges: m.placement.allowedEdges ?? [], action: m.action },
-        rules: m.requirements,
-        manifest: m as unknown as Record<string, unknown>,
-      })
-      .onConflictDoUpdate({
-        target: siteObjects.id,
-        set: {
-          mode: m.kind === "behavioral" ? "behavioral" : "user",
-          kind: m.kind,
-          layer: m.layer,
-          textId: m.name.textId,
-          icon: m.icon,
-          defaults: { zone: m.placement.zone, edge: m.placement.edge ?? null, defaultVisible: m.placement.defaultVisible, allowedEdges: m.placement.allowedEdges ?? [], action: m.action },
-          rules: m.requirements,
-          manifest: m as unknown as Record<string, unknown>,
-          updatedAt: new Date(),
-        },
-      });
-    count += 1;
+      .values({ id: m.id, ...row })
+      .onConflictDoUpdate({ target: siteObjects.id, set: { ...row, updatedAt: new Date() } });
+    tools += 1;
+
+    // Тексты по языкам: каждый файл texts.<язык>.json — отдельная строка в tool_texts.
+    for (const name of readdirSync(dir).filter((f) => /^texts\..+\.json$/.test(f))) {
+      const data = JSON.parse(readFileSync(join(dir, name), "utf-8")) as LocaleFile;
+      if (data.tool !== m.texts) throw new Error(`${name}: tool "${data.tool}" не совпадает с "${m.texts}"`);
+      await db
+        .insert(toolTexts)
+        .values({ toolId: m.texts, locale: data.language, items: data.items })
+        .onConflictDoUpdate({
+          target: [toolTexts.toolId, toolTexts.locale],
+          set: { items: data.items, updatedAt: new Date() },
+        });
+      texts += 1;
+    }
   }
-  console.log(`инструментов загружено: ${count}`);
+  console.log(`инструментов: ${tools}, текстовых наборов: ${texts}`);
 }
 
 main()

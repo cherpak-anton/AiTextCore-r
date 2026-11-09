@@ -98,6 +98,19 @@ export const siteObjects = pgTable("site_objects", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// Тексты тула по языкам: одна строка на пару «тул + язык». items — список { id, text }.
+// Файлы src/tools/<id>/texts.<язык>.json загружаются сюда командой scripts/seed-tools.ts.
+export const toolTexts = pgTable(
+  "tool_texts",
+  {
+    toolId: text("tool_id").notNull(),
+    locale: text("locale").notNull(),
+    items: jsonb("items").$type<{ id: string; text: string }[]>().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.toolId, table.locale] })],
+);
+
 // Настройки клиента на странице: одна строка на пару «пользователь + адрес страницы».
 // settings — что клиент включил или выключил: { objects: { [id]: { visible } } }.
 // Используются, когда в браузере для объекта ничего не сохранено.

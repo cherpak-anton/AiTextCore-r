@@ -1,0 +1,8 @@
+{
+  "tool": "login",
+  "language": "ru",
+  "items": [
+    { "id": "tool.login.description", "text": "Вход через Google. Аккаунт создаётся при первом входе." },
+    { "id": "tool.login.conditions", "text": "Гость видит кнопку на всех страницах, кроме титульной. После входа не показывается." }
+  ]
+}

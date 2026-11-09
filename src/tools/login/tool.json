@@ -1,13 +1,12 @@
 {
   "id": "login",
   "version": "1.0.0",
-  "name": { "textId": "site.login" },
-  "description": "Вход через Google. Гость видит кнопку «Войти». Аккаунт создаётся при первом входе.",
+  "texts": "login",
+  "label": "site.login",
   "layer": "core",
   "kind": "behavioral",
   "icon": "Войти",
   "requirements": { "guest_only": true, "not_landing": true },
-  "conditions": "Показывается гостю на всех страницах, кроме титульной. После входа не показывается.",
   "placement": {
     "zone": "end",
     "edge": "right",
