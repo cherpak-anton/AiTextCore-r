@@ -1,3 +1,5 @@
+// ВНИМАНИЕ: это структура шаблона окна (жёсткая модель, коммит ffe829b).
+// Не менять без четкого указания владельца проекта.
 import type { ReactNode } from "react";
 import { type CatalogItem, ToolVisible } from "@/components/shell/ToolVisibility";
 import { SiteFrame } from "@/components/site/SiteFrame";

@@ -15,7 +15,21 @@
   "site.ai": "ИИ",
   "site.notifications": "Уведомления",
   "site.user": "Меню пользователя",
+  "site.login": "Войти",
+  "site.help": "Помощь",
+  "site.menu": "Меню",
+  "site.cabinet": "Кабинет",
   "tool.hideLeft": "Скрыть левую панель",
   "tool.hideRight": "Скрыть правую панель",
-  "site.settings": "Настройка инструментов"
+  "site.settings": "Настройка инструментов",
+  "site.reset": "Сбросить к умолчанию",
+  "user.guest": "Гость",
+  "menu.library": "Библиотека",
+  "menu.cabinet": "Личный кабинет",
+  "menu.language": "Язык интерфейса",
+  "menu.settings": "Настройки",
+  "menu.tell": "Рассказать историю",
+  "menu.messages": "Сообщения",
+  "menu.install": "Установить приложение",
+  "menu.logout": "Выйти"
 }

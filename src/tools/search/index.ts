@@ -5,7 +5,8 @@ const tool: ToolMeta = {
   textId: "site.search",
   icon: "🔎",
   kind: "permanent",
-  zone: "start",
+  // В центре шапки, как на старом сайте.
+  zone: "center",
   defaultVisible: true,
   pages: "all",
   action: {

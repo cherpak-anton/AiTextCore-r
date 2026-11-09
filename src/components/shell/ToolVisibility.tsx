@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useVar } from "@/components/shell/WindowStore";
@@ -45,6 +46,9 @@ export function ToolSettingsList({ scope, catalog }: { scope: string; catalog: C
 
   return (
     <Stack spacing={1}>
+      <Button type="button" variant="outlined" size="small" onClick={() => setOverrides({})} sx={{ alignSelf: "flex-start" }}>
+        <Typography component="span" data-text="site.reset" />
+      </Button>
       {catalog.map((item) => {
         const checked = overrides[item.id] ?? item.defaultVisible ?? true;
         return (

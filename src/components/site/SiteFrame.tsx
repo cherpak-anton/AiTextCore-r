@@ -1,3 +1,5 @@
+// ВНИМАНИЕ: это структура шаблона окна (жёсткая модель, коммит ffe829b).
+// Не менять без четкого указания владельца проекта.
 import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
 import { WindowStoreProvider } from "@/components/shell/WindowStore";

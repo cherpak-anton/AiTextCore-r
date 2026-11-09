@@ -5,7 +5,8 @@ const tool: ToolMeta = {
   textId: "site.library",
   icon: "📚",
   kind: "permanent",
-  zone: "end",
+  // Рядом с поиском в центре шапки, как на старом сайте.
+  zone: "center",
   defaultVisible: true,
   pages: "all",
   action: {

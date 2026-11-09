@@ -12,7 +12,9 @@ const tool: ToolMeta = {
     type: "view",
     side: "right",
     view: "reader"
-  }
+  },
+  // Чтение вслух — только вошедшему (на старом сайте гость его не видит).
+  visibleWhen: "signed-in"
 };
 
 export default tool;
