@@ -22,7 +22,9 @@ export async function loadShell(
   locale: string,
 ): Promise<{ page: ShellPage | null; objects: ShellObject[]; saved: SavedSettings | null }> {
   const [pageRow] = await db.select().from(sitePages).where(eq(sitePages.path, path));
-  const page: ShellPage | null = pageRow ? { path: pageRow.path, name: pageRow.name, objects: pageRow.objects } : null;
+  const page: ShellPage | null = pageRow
+    ? { path: pageRow.path, name: pageRow.name, objects: pageRow.objects, defaults: pageRow.defaults as Record<string, unknown> }
+    : null;
   const flags = flagsOf(state, path);
 
   const objects: ShellObject[] = [];

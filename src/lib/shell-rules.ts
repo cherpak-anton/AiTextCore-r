@@ -67,6 +67,8 @@ export type ShellPage = {
   path: string;
   name: string;
   objects: string[];
+  // Дефолтный шаблон страницы (JSON): { template: { zones: { start, center, end, endLeft, endRight } } } — списки id объектов.
+  defaults?: Record<string, unknown>;
 };
 
 // Сохранённые настройки клиента на странице: что он включил или выключил.

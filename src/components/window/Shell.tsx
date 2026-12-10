@@ -195,11 +195,23 @@ function ShellBody({
     .filter((object): object is ShellObject => Boolean(object));
   const shown = listed.filter((object) => objectVisible(object, path, vars, state));
 
-  const zone = (name: string) => shown.filter((object) => object.defaults.zone === name);
+  // Размещение: сначала дефолтный шаблон страницы (JSON из базы), иначе — настройки самого объекта.
+  const zones = ((page?.defaults as { template?: { zones?: Record<string, string[]> } } | undefined)?.template?.zones ??
+    {}) as Record<string, string[]>;
+  const placeOf = (object: ShellObject): { zone: string; edge: "left" | "right" | null } => {
+    const inList = (name: string) => zones[name]?.includes(object.id) === true;
+    if (inList("start")) return { zone: "start", edge: null };
+    if (inList("center")) return { zone: "center", edge: null };
+    if (inList("end")) return { zone: "end", edge: null };
+    if (inList("endLeft")) return { zone: "end", edge: "left" };
+    if (inList("endRight")) return { zone: "end", edge: "right" };
+    return { zone: object.defaults.zone ?? "", edge: object.defaults.edge ?? null };
+  };
+  const zone = (name: string) => shown.filter((object) => placeOf(object).zone === name);
   const endObjects = zone("end");
-  const endLeft = endObjects.filter((object) => object.defaults.edge === "left");
-  const endRight = endObjects.filter((object) => object.defaults.edge === "right");
-  const endFree = endObjects.filter((object) => !object.defaults.edge);
+  const endLeft = endObjects.filter((object) => placeOf(object).edge === "left");
+  const endRight = endObjects.filter((object) => placeOf(object).edge === "right");
+  const endFree = endObjects.filter((object) => !placeOf(object).edge);
 
   // Виды панелей: объекты, которые открывают вид сбоку. Панель есть, только если хотя бы один вид виден.
   const panelViews = (side: "left" | "right") => {
